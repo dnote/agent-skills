@@ -1,0 +1,9 @@
+{
+  "name": "dnote",
+  "version": "0.1.0",
+  "description": "Save and look up notes with the dnote CLI",
+  "author": { "name": "Dnote Authors" },
+  "homepage": "https://www.getdnote.com",
+  "repository": "https://github.com/dnote/agent-skills",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "dnote",
+  "description": "Plugins for dnote, the command line notebook",
+  "owner": {
+    "name": "Dnote Authors"
+  },
+  "plugins": [
+    {
+      "name": "dnote",
+      "source": "./",
+      "description": "Save and look up notes with the dnote CLI"
+    }
+  ]
+}

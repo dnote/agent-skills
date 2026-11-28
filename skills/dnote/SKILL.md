@@ -1,0 +1,49 @@
+---
+name: dnote
+description: Save and look up notes with the dnote CLI. Use when the user asks to remember, note down, or look up something, or when notes from earlier sessions could help with the task, such as past decisions, todos, or project context.
+---
+
+# dnote
+
+dnote stores notes in books, in one local SQLite file. Always pass `--json` so the output is easy to read. If `--json` fails with "unknown flag", ask the user to upgrade dnote.
+
+## Look up notes
+
+```bash
+dnote view --name-only --json                    # list book names
+dnote find "keywords" --json --limit 20          # search all books
+dnote find "keywords" -b <book> --json           # search one book
+dnote view <book> --sort newest --limit 20 --json
+dnote view <id> --json                           # one note
+```
+
+`find` returns notes that contain every keyword, best match first. Keep `--limit` on so the output stays small. Use `--since 2026-01-02T00:00:00Z` to see only notes added or edited since a time.
+
+## Add and update notes
+
+```bash
+dnote add <book> -c "one line" --json
+
+dnote add <book> --json <<'EOF'
+Summary on the first line
+More detail below.
+EOF
+
+dnote edit <id> -c "new content" --json          # replace the body
+dnote edit <id> --append -c "another line" --json
+```
+
+- Before adding, search for a note on the same topic. Update it instead of adding a duplicate.
+- Use an existing book when one fits. Otherwise, name the book after the project or topic, in lowercase with dashes.
+- Keep one topic per note, and put a summary on the first line, since lists show the first line.
+- Write absolute dates, not "yesterday" or "next week".
+- Never store passwords, tokens, or other secrets.
+
+## Ask first
+
+- Run `dnote remove` only when the user asks to remove that note or book.
+- Run `dnote sync`, `login`, or `logout` only when the user asks.
+
+Exit codes: `0` success, `1` error, `2` invalid arguments, `3` note or book not found. With `--json`, errors are printed to stderr as `{"error": "..."}`.
+
+Run `dnote --help` or `dnote <command> --help` for all commands and flags.
