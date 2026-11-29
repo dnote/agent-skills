@@ -39,6 +39,32 @@ dnote edit <id> --append -c "another line" --json
 - Write absolute dates, not "yesterday" or "next week".
 - Never store passwords, tokens, or other secrets.
 
+## Link notes
+
+To point one note to another, use a markdown link with the other note's `uuid` (from `--json` output) as the target:
+
+```markdown
+Deploy steps are in [staging setup](5ab7d8bd-11da-42ed-af75-cf1db8f46f8b).
+```
+
+- Link by `uuid`, never by `id`. The `id` is a local row number that can change, but the `uuid` stays the same on every device.
+- Make the link text say what the other note is about, so the link is clear without opening it.
+- To find notes that link to a note, search for its uuid: `dnote find "<uuid>" --json`.
+- To follow a link, run `dnote view <book> --json` and find the note with that `uuid`. Start with the book that the link text suggests.
+- In the browser view, links between notes open the linked note.
+
+## Open in a browser
+
+When the user wants to read or browse notes, open them in a web browser:
+
+```bash
+dnote view --browser            # all books, with search
+dnote view <book> --browser     # one book
+dnote view <id> --browser       # one note
+```
+
+It renders the markdown and serves it on localhost until stopped, so run it in the background. It prints `serving at http://127.0.0.1:<port>/...`. Give that URL to the user. Needs dnote 0.19.0 or later.
+
 ## Sync after changes
 
 After you add, edit, or remove notes, run `dnote sync -y` once to push the changes to the server. If it fails with "not logged in", the user does not use sync, so skip it and say nothing. Report any other sync error to the user.
