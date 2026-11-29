@@ -39,10 +39,14 @@ dnote edit <id> --append -c "another line" --json
 - Write absolute dates, not "yesterday" or "next week".
 - Never store passwords, tokens, or other secrets.
 
+## Sync after changes
+
+After you add, edit, or remove notes, run `dnote sync -y` once to push the changes to the server. If it fails with "not logged in", the user does not use sync, so skip it and say nothing. Report any other sync error to the user.
+
 ## Ask first
 
 - Run `dnote remove` only when the user asks to remove that note or book.
-- Run `dnote sync`, `login`, or `logout` only when the user asks.
+- Run `dnote login` or `logout` only when the user asks.
 
 Exit codes: `0` success, `1` error, `2` invalid arguments, `3` note or book not found. With `--json`, errors are printed to stderr as `{"error": "..."}`.
 

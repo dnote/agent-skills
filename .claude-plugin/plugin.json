@@ -1,6 +1,6 @@
 {
   "name": "dnote",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Save and look up notes with the dnote CLI",
   "author": { "name": "Dnote Authors" },
   "homepage": "https://www.getdnote.com",
